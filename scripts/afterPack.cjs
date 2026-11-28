@@ -5,10 +5,11 @@
 //   - NodeOptions off          → ignores NODE_OPTIONS env injection
 //   - NodeCliInspect off       → ignores --inspect debugging flags
 //   - OnlyLoadAppFromAsar on   → refuses to run code outside the packaged asar
-const { flipFuses, FuseVersion, FuseV1Options } = require('@electron/fuses')
 const path = require('path')
 
 exports.default = async function afterPack(context) {
+  // @electron/fuses v2 is ESM-only, so load it with a dynamic import.
+  const { flipFuses, FuseVersion, FuseV1Options } = await import('@electron/fuses')
   const platform = context.electronPlatformName
   const appName = context.packager.appInfo.productFilename
   const ext = platform === 'darwin' ? '.app' : platform === 'win32' ? '.exe' : ''

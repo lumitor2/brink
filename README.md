@@ -67,7 +67,7 @@ read here.
 
 ## Requirements
 
-- **Node.js 20+** and npm.
+- **Node.js 22.12+** and npm.
 - A Google account with the **Google Calendar API** enabled (free).
 
 ---
